@@ -166,7 +166,6 @@ async function success(position) {
     }
 
     const data = await response.json();
-  
 
     const temperature = Math.floor(data.main.temp);
     const feelsLike1 = Math.floor(data.main.feels_like);
