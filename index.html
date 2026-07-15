@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Productive-WebApp</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body data-theme="dark">
+    <video
+      autoplay
+      muted
+      loop
+      playsinline
+      poster="/images/poster.png"
+      class="bg-video"
+    >
+      <source src="/video/background3.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+    <main>
+      <nav>
+        <div class="logo">
+          <i class="fa-brands fa-hubspot"></i>ProductiveHub
+        </div>
+        <div class="theme-toggle" id="themeToggle">
+          <i class="fa-solid fa-moon logo-i"></i>
+          <i class="fa-solid fa-tree logo-leaf"></i>
+        
+        </div>
+      </nav>
+      <section class="boxes">
+        <div class="box box1">
+          <div class="card">
+            <div class="date-time-label">Date&Time</div>
+
+            <div class="digital-time" id="digitalTime">
+              00:00:00<span class="meridiem" id="meridiem">AM</span>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="date-row">
+              <span class="day-name" id="dayName">Sunday</span>
+              <span class="year" id="yearNum">2026</span>
+            </div>
+            <div class="full-date" id="fullDate">12 July, 2026</div>
+          </div>
+        </div>
+        <div class="box box2">
+          <div class="activity-card">
+            <i class="fa-solid fa-arrow-trend-up arrow"></i>
+
+            <div class="left-block">
+              <div class="icon"><i class="fa-solid fa-table-list"></i></div>
+              <p class="title">Todo</p>
+            </div>
+
+            <div class="activity-status" title="todo status">
+              <span class="num">3</span>
+              <span class="total">of 5</span>
+            </div>
+
+            <div class="glowline"></div>
+          </div>
+        </div>
+        <div class="box box3">
+          <div class="activity-card">
+            <i class="fa-solid fa-arrow-trend-up arrow"></i>
+
+            <div class="left-block">
+              <div class="icon"><i class="fa-solid fa-calendar-check"></i></div>
+              <p class="title">Daily Planner</p>
+            </div>
+
+            <div class="activity-status">
+              <span class="num time-digit">4</span>
+              <span class="total next-ampm">pm Next</span>
+            </div>
+
+            <div class="glowline"></div>
+          </div>
+        </div>
+        <div class="box box4">
+          <div class="activity-card">
+            <i class="fa-solid fa-arrow-trend-up arrow"></i>
+
+            <div class="left-block">
+              <div class="icon"><i class="fa-solid fa-bullseye"></i></div>
+              <p class="title">Daily Goals</p>
+            </div>
+
+            <div class="activity-status" title="goals status">
+              <span class="num complete-goals">3</span>
+              <span class="total total-goals">of 5</span>
+            </div>
+
+            <div class="glowline"></div>
+          </div>
+        </div>
+        <div class="box box5">
+          <div class="activity-card">
+            <i class="fa-solid fa-arrow-trend-up arrow"></i>
+
+            <div class="left-block">
+              <div class="icon"><i class="fa-solid fa-stopwatch"></i></div>
+              <p class="title">Pomodoro</p>
+            </div>
+
+            <div class="activity-status">
+              <span class="num">25</span>
+              <span class="total">Min</span>
+            </div>
+
+            <div class="glowline"></div>
+          </div>
+        </div>
+        <div class="box box6">
+          <div class="weather-card">
+            <div class="weather-left">
+              <div class="weather-location">
+                <i
+                  class="fa-solid fa-location-dot"
+                  style="color: rgb(255, 92, 92)"
+                ></i>
+                Bhopal, India
+              </div>
+              <div class="location-desc">mp,India,[As]</div>
+
+              <div class="weather-icon">
+                <img
+                  id="weather-icon"
+                  src="https://openweathermap.org/payload/api/media/file/10d%402x.png"
+                />
+              </div>
+              <div class="weather-temp">31°</div>
+              <div class="weather-desc">partly cloudy</div>
+            </div>
+
+            <div class="weather-right">
+              <div class="weather-detail-item">
+                <span class="weather-detail-label">Humidity</span>
+                <span class="weather-detail-value humidity">68%</span>
+              </div>
+              <div class="weather-detail-item">
+                <span class="weather-detail-label">Wind</span>
+                <span class="weather-detail-value wind">14 km/h</span>
+              </div>
+              <div class="weather-detail-item">
+                <span class="weather-detail-label">Feels Like</span>
+                <span class="weather-detail-value feels-like">34°</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="box box7">
+          <div class="quote-card">
+            <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+
+            <p class="quote-text"></p>
+
+            <div class="quote-divider"></div>
+
+            <p class="quote-author"></p>
+            <button class="next-quote">Next Quote</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="activity-pages">
+        <div class="todo-page activity-page">
+          <button class="back-btn" id="backBtn" title="Back">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <div class="head">
+            <h1>Todo</h1>
+            <span id="dateTag"></span>
+          </div>
+          <p class="sub">Small list, full day. Star what actually matters.</p>
+
+          <form class="todo-form">
+            <input
+              type="text"
+              id="todoInput"
+              name="todo"
+              placeholder="Add a task..."
+            />
+            <button id="addBtn" type="submit">Add</button>
+          </form>
+
+          <ul class="todo-list" id="todoList">
+            <!-- <li class="">
+              <h1><span>Creating Web design</span></h1>
+              <div class="todo-actions">
+                <button class="important" >
+                  <i class="fa-solid fa-star"></i>
+                </button>
+                <button class="complete" >
+                  <i class="fa-solid fa-check"></i>
+                </button>
+                <button class="dlt-todo">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </li> -->
+          </ul>
+
+          <p class="empty" id="emptyState">— nothing here yet, add a task —</p>
+          <div class="todo-footer">
+            <span id="totalCount">1 task</span
+            ><span id="doneCount">0 done</span>
+          </div>
+        </div>
+        <div class="daily-planner-page activity-page">
+          <div class="daily-planner">
+            <button class="back-btn" id="backBtn" title="Back">
+              <i class="fa-solid fa-arrow-left"></i>
+            </button>
+
+            <div class="planner-head">
+              <h1>Daily Planner</h1>
+              <span id="dateTag">Today</span>
+            </div>
+
+            <p class="planner-sub">One line per hour. Keep it light.</p>
+
+            <ul class="slot-list">
+              <li class="time-slot">
+                <span class="slot-time">6:00 AM</span>
+                <input
+                  class="slot-input"
+                  data-slot="0"
+                  type="text"
+                  placeholder="Add a plan..."
+                />
+              </li>
+
+              <li class="time-slot">
+                <span class="slot-time">7:00 AM</span>
+                <input
+                  class="slot-input"
+                  data-slot="1"
+                  type="text"
+                  placeholder="Add a plan..."
+                />
+              </li>
+
+              <li class="time-slot">
+                <span class="slot-time">8:00 AM</span>
+                <input
+                  class="slot-input"
+                  data-slot="2"
+                  type="text"
+                  placeholder="Add a plan..."
+                />
+              </li>
+
+              <li class="time-slot">
+                <span class="slot-time">9:00 AM</span>
+                <input
+                  class="slot-input"
+                  data-slot="3"
+                  type="text"
+                  placeholder="Add a plan..."
+                />
+              </li>
+
+              <li class="time-slot">
+                <span class="slot-time">10:00 AM</span>
+                <input
+                  class="slot-input"
+                  data-slot="4"
+                  type="text"
+                  placeholder="Add a plan..."
+                />
+              </li>
+
+              <li class="time-slot">
+                <span class="slot-time">11:00 AM</span>
+                <input
+                  class="slot-input"
+                  data-slot="5"
+                  type="text"
+                  placeholder="Add a plan..."
+                />
+              </li>
+
+              <li class="time-slot">
+                <span class="slot-time">12:00 PM</span>
+                <input
+                  class="slot-input"
+                  data-slot="6"
+                  type="text"
+                  placeholder="Add a plan..."
+                />
+              </li>
+
+              <li class="time-slot">
+                <span class="slot-time">1:00 PM</span>
+                <input
+                  class="slot-input"
+                  data-slot="7"
+                  type="text"
+                  placeholder="Add a plan..."
+                />
+              </li>
+
+              <li class="time-slot">
+                <span class="slot-time">2:00 PM</span>
+                <input
+                  class="slot-input"
+                  data-slot="8"
+                  type="text"
+                  placeholder="Add a plan..."
+                />
+              </li>
+
+              <li class="time-slot">
+                <span class="slot-time">3:00 PM</span>
+                <input
+                  class="slot-input"
+                  data-slot="9"
+                  type="text"
+                  placeholder="Add a plan..."
+                />
+              </li>
+
+              <li class="time-slot">
+                <span class="slot-time">4:00 PM</span>
+                <input
+                  class="slot-input"
+                  data-slot="10"
+                  type="text"
+                  placeholder="Add a plan..."
+                />
+              </li>
+
+              <li class="time-slot">
+                <span class="slot-time">5:00 PM</span>
+                <input
+                  class="slot-input"
+                  data-slot="11"
+                  type="text"
+                  placeholder="Add a plan..."
+                />
+              </li>
+
+              <li class="time-slot">
+                <span class="slot-time">6:00 PM</span>
+                <input
+                  class="slot-input"
+                  data-slot="12"
+                  type="text"
+                  placeholder="Add a plan..."
+                />
+              </li>
+
+              <li class="time-slot">
+                <span class="slot-time">7:00 PM</span>
+                <input
+                  class="slot-input"
+                  data-slot="13"
+                  type="text"
+                  placeholder="Add a plan..."
+                />
+              </li>
+
+              <li class="time-slot">
+                <span class="slot-time">8:00 PM</span>
+                <input
+                  class="slot-input"
+                  data-slot="14"
+                  type="text"
+                  placeholder="Add a plan..."
+                />
+              </li>
+
+              <li class="time-slot">
+                <span class="slot-time">9:00 PM</span>
+                <input
+                  class="slot-input"
+                  data-slot="15"
+                  type="text"
+                  placeholder="Add a plan..."
+                />
+              </li>
+
+              <li class="time-slot">
+                <span class="slot-time">10:00 PM</span>
+                <input
+                  class="slot-input"
+                  data-slot="16"
+                  type="text"
+                  placeholder="Add a plan..."
+                />
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="daily-goals activity-page">
+          <div class="goal-tracker">
+            <button class="back-btn" id="backBtn" title="Back">
+              <i class="fa-solid fa-arrow-left"></i>
+            </button>
+            <h1>Daily Goals</h1>
+            <p class="goal-sub">Set a few. Finish them.</p>
+
+            <div class="goal-progress-bar">
+              <div class="goal-progress-fill" id="progressFill"></div>
+            </div>
+            <span id="progressText">0 of 0 completed</span>
+
+            <form class="goal-form" id="goalForm">
+              <input type="text" id="goalInput" placeholder="Add a goal..." />
+              <button type="submit">Add</button>
+            </form>
+
+            <ul class="goal-list" id="goalList"></ul>
+            <p class="goal-empty" id="goalEmpty">— no goals yet —</p>
+          </div>
+        </div>
+
+        <div class="pomodoro-page activity-page">
+          <button class="back-btn" id="backBtn" title="Back">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <div class="pomodoro-timer">
+            <h1>Pomodoro Timer</h1>
+            <p class="session-label" id="sessionLabel">Work Session</p>
+
+            <div class="timer-display" id="timerDisplay">25:00</div>
+
+            <div class="timer-controls">
+              <button id="startBtn">Start</button>
+              <button id="pauseBtn">Pause</button>
+              <button id="resetBtn">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="quote-page activity-page">
+          <div class="quote-card">
+            <button class="back-btn quote-btn" id="backBtn" title="Back">
+              <i class="fa-solid fa-arrow-left"></i>
+            </button>
+            <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+
+            <p class="quote-text"></p>
+
+            <div class="quote-divider"></div>
+
+            <p class="quote-author"></p>
+            <button class="next-quote">Next Quote</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
